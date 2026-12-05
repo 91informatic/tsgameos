@@ -1,0 +1,4 @@
+{
+  "_info": "Pacchetti grafici da cui scaricare loghi e video delle console. Si aggiungono dal menu o con: tsgame-assets add-source NOME URL --license \"...\". L'URL deve puntare a un archivio .zip (per GitHub: .../archive/refs/heads/<ramo>.zip). Prima di usare un pacchetto controllane la licenza.",
+  "sources": []
+}

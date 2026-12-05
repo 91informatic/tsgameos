@@ -1,0 +1,65 @@
+# TS GameOS - costruzione automatica dell'immagine per balenaEtcher.
+# Su GitHub: scheda "Actions" > "Crea immagine TS GameOS" > "Run workflow".
+# Dopo circa 20-40 minuti l'immagine si scarica dalla pagina dell'esecuzione (sezione "Artifacts").
+name: Crea immagine TS GameOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      batocera_url:
+        description: "Indirizzo di un'immagine Batocera x86_64 .img.gz (vuoto = ultima versione stabile)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  immagine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Libera spazio sul disco (l'immagine estratta occupa molti GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+          df -h /
+
+      - name: Installa gli strumenti
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q mtools pigz
+
+      - name: Controlla TS GameOS
+        run: python3 -m unittest discover -s tests
+
+      - name: Scarica Batocera
+        env:
+          URL_IN: ${{ github.event.inputs.batocera_url }}
+        run: |
+          URL="$URL_IN"
+          if [ -z "$URL" ]; then
+            BASE="https://mirrors.o2switch.fr/batocera/x86_64/stable/last/"
+            FILE="$(curl -fsSL "$BASE" | grep -oE 'batocera-x86_64-[A-Za-z0-9._-]+\.img\.gz' | sort -u | tail -n 1)"
+            [ -n "$FILE" ] || { echo "Non trovo l'immagine di Batocera in $BASE"; exit 1; }
+            URL="$BASE$FILE"
+          fi
+          case "$URL" in https://*.img.gz) ;; *) echo "Serve un indirizzo https che finisce in .img.gz"; exit 1 ;; esac
+          echo "Scarico $URL"
+          curl -fL --retry 3 --retry-delay 10 -o batocera.img.gz "$URL"
+          ls -lh batocera.img.gz
+
+      - name: Crea l'immagine TS GameOS
+        run: |
+          sh immagine/crea-immagine.sh batocera.img.gz
+          rm -f batocera.img.gz
+          ls -lh TS-GameOS-*-x86_64.img.gz
+
+      - name: Pubblica l'immagine
+        uses: actions/upload-artifact@v4
+        with:
+          name: TS-GameOS-x86_64
+          path: TS-GameOS-*-x86_64.img.gz
+          compression-level: 0
+          retention-days: 7

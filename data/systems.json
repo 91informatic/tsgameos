@@ -1,0 +1,32 @@
+{
+  "_info": "Nomi di sistema di Batocera e nomi alternativi usati dai pacchetti grafici. Serve a riconoscere loghi e video nei pacchetti scaricati.",
+  "systems": {
+    "ps3":        {"name": "PlayStation 3",      "aliases": ["playstation3", "sony-playstation-3", "ps-3"]},
+    "xbox360":    {"name": "Xbox 360",           "aliases": ["x360", "microsoft-xbox-360", "xbox-360"]},
+    "psx":        {"name": "PlayStation",        "aliases": ["ps1", "playstation", "playstation1", "sony-playstation"]},
+    "ps2":        {"name": "PlayStation 2",      "aliases": ["playstation2", "sony-playstation-2"]},
+    "psp":        {"name": "PSP",                "aliases": ["playstationportable"]},
+    "xbox":       {"name": "Xbox",               "aliases": ["microsoft-xbox", "xbox1"]},
+    "nes":        {"name": "NES",                "aliases": ["famicom", "nintendo-entertainment-system"]},
+    "snes":       {"name": "Super Nintendo",     "aliases": ["superfamicom", "sfc", "super-nintendo"]},
+    "n64":        {"name": "Nintendo 64",        "aliases": ["nintendo64"]},
+    "gamecube":   {"name": "GameCube",           "aliases": ["gc", "ngc"]},
+    "wii":        {"name": "Wii",                "aliases": []},
+    "gb":         {"name": "Game Boy",           "aliases": ["gameboy"]},
+    "gbc":        {"name": "Game Boy Color",     "aliases": ["gameboycolor"]},
+    "gba":        {"name": "Game Boy Advance",   "aliases": ["gameboyadvance"]},
+    "nds":        {"name": "Nintendo DS",        "aliases": ["ds", "nintendods"]},
+    "fds":        {"name": "Famicom Disk System","aliases": ["famicomdisksystem"]},
+    "mastersystem":{"name": "Master System",     "aliases": ["sms", "sega-master-system"]},
+    "megadrive":  {"name": "Mega Drive",         "aliases": ["genesis", "md", "sega-genesis"]},
+    "segacd":     {"name": "Sega CD",            "aliases": ["megacd"]},
+    "saturn":     {"name": "Sega Saturn",        "aliases": ["segasaturn"]},
+    "dreamcast":  {"name": "Dreamcast",          "aliases": ["dc", "sega-dreamcast"]},
+    "pcengine":   {"name": "PC Engine",          "aliases": ["tg16", "turbografx16"]},
+    "pcenginecd": {"name": "PC Engine CD",       "aliases": ["tg-cd", "turbografxcd"]},
+    "neogeo":     {"name": "Neo Geo",            "aliases": []},
+    "3do":        {"name": "3DO",                "aliases": ["panasonic3do"]},
+    "lynx":       {"name": "Atari Lynx",         "aliases": ["atarilynx"]},
+    "mame":       {"name": "Arcade",             "aliases": ["arcade", "fbneo"]}
+  }
+}

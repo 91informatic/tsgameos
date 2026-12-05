@@ -1,0 +1,44 @@
+{
+  "_info": "Profili per fascia hardware. Le chiavi RPCS3 sono quelle di config.yml; le chiavi Xenia quelle di xenia-canary.config.toml. Verificarle sulla versione degli emulatori inclusa nella build.",
+  "rpcs3": {
+    "minimal": {
+      "Core": {"PPU Decoder": "Recompiler (LLVM)", "SPU Decoder": "Recompiler (LLVM)", "SPU Block Size": "Mega", "Preferred SPU Threads": 0},
+      "Video": {"Renderer": "Vulkan", "Resolution Scale": 50, "Frame limit": "30", "Write Color Buffers": false, "Strict Rendering Mode": false, "Shader Mode": "Async Shader Recompiler", "VSync": false, "Anisotropic Filter Override": 0, "MSAA": "Disabled"}
+    },
+    "low": {
+      "Core": {"PPU Decoder": "Recompiler (LLVM)", "SPU Decoder": "Recompiler (LLVM)", "SPU Block Size": "Mega", "Preferred SPU Threads": 0},
+      "Video": {"Renderer": "Vulkan", "Resolution Scale": 75, "Frame limit": "30", "Write Color Buffers": false, "Strict Rendering Mode": false, "Shader Mode": "Async Shader Recompiler", "VSync": false, "Anisotropic Filter Override": 0, "MSAA": "Disabled"}
+    },
+    "mid": {
+      "Core": {"PPU Decoder": "Recompiler (LLVM)", "SPU Decoder": "Recompiler (LLVM)", "SPU Block Size": "Mega", "Preferred SPU Threads": 0},
+      "Video": {"Renderer": "Vulkan", "Resolution Scale": 100, "Frame limit": "Auto", "Shader Mode": "Async Shader Recompiler", "VSync": true}
+    },
+    "high": {
+      "Core": {"PPU Decoder": "Recompiler (LLVM)", "SPU Decoder": "Recompiler (LLVM)", "SPU Block Size": "Mega", "Preferred SPU Threads": 0},
+      "Video": {"Renderer": "Vulkan", "Resolution Scale": 150, "Frame limit": "Auto", "Shader Mode": "Async Shader Recompiler", "VSync": true}
+    }
+  },
+  "xenia": {
+    "minimal": {
+      "GPU": {"gpu": "vulkan", "draw_resolution_scale_x": 1, "draw_resolution_scale_y": 1, "readback_resolve": "none", "framerate_limit": 30, "vsync": false},
+      "Display": {"postprocess_antialiasing": "", "postprocess_scaling_and_sharpening": "bilinear"}
+    },
+    "low": {
+      "GPU": {"gpu": "vulkan", "draw_resolution_scale_x": 1, "draw_resolution_scale_y": 1, "readback_resolve": "none", "framerate_limit": 30, "vsync": false},
+      "Display": {"postprocess_antialiasing": "", "postprocess_scaling_and_sharpening": "bilinear"}
+    },
+    "mid": {
+      "GPU": {"gpu": "vulkan", "draw_resolution_scale_x": 1, "draw_resolution_scale_y": 1, "readback_resolve": "fast", "framerate_limit": 0, "vsync": true}
+    },
+    "high": {
+      "GPU": {"gpu": "vulkan", "draw_resolution_scale_x": 2, "draw_resolution_scale_y": 2, "readback_resolve": "fast", "framerate_limit": 0, "vsync": true}
+    }
+  },
+  "lite_patches": {
+    "_info": "Regole per attivare le patch della community. Si attivano le patch il cui nome corrisponde a 'enable' e non a 'exclude'.",
+    "minimal": {"enable": ["30 ?fps", "lock(ed)? (to )?30", "disable (motion )?blur", "no (motion )?blur", "disable (dof|depth of field)", "disable bloom", "disable (post[- ]?processing|post fx)", "disable shadows", "skip (intro|logos|splash)", "intro skip"], "exclude": ["60 ?fps", "unlock", "4k", "1440", "1080", "increase", "higher", "uncap"]},
+    "low": {"enable": ["30 ?fps", "lock(ed)? (to )?30", "disable (motion )?blur", "no (motion )?blur", "disable (dof|depth of field)", "disable bloom", "skip (intro|logos|splash)", "intro skip"], "exclude": ["60 ?fps", "unlock", "4k", "1440", "1080", "increase", "higher", "uncap"]},
+    "mid": {"enable": ["skip (intro|logos|splash)", "intro skip"], "exclude": []},
+    "high": {"enable": [], "exclude": []}
+  }
+}

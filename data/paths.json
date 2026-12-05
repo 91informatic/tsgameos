@@ -1,0 +1,14 @@
+{
+  "_info": "Percorsi su Batocera. Ogni valore si può sovrascrivere con una variabile d'ambiente TSGAME_<CHIAVE>. Verificarli sulla versione di Batocera usata come base.",
+  "rpcs3_dir": "/userdata/system/configs/rpcs3",
+  "xenia_dir": "/userdata/system/configs/xenia-canary",
+  "xenia_patches_dir": "/userdata/system/configs/xenia-canary/patches",
+  "bios_dir": "/userdata/bios",
+  "state_dir": "/userdata/system/tsgame",
+  "log_file": "/userdata/system/logs/tsgame.log",
+  "emulatorlauncher": "/usr/bin/emulatorlauncher",
+  "rpcs3_bin": "rpcs3",
+  "xenia_bin": "xenia-canary",
+  "theme_dir": "/userdata/themes/ts-gameos",
+  "es_input": "/userdata/system/configs/emulationstation/es_input.cfg"
+}

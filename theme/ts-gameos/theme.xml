@@ -1,0 +1,164 @@
+<!--
+  TS GameOS - tema per EmulationStation (Batocera)
+  Developed by Tommaso Anello - TS Software
+
+  Questo file definisce l'aspetto comune. Le cartelle <sistema>/theme.xml
+  vengono generate da "tsgame-assets" e indicano per ogni console il logo,
+  il video e lo sfondo installati in systems/<sistema>/ (pacchetto grafico
+  scelto dall'utente, oppure grafica TS di ripiego).
+
+  Le immagini e i video dei giochi arrivano dallo scraper di Batocera
+  (Impostazioni > Scraper) e si vedono nella vista elenco giochi qui sotto.
+-->
+<theme>
+  <formatVersion>7</formatVersion>
+
+  <!-- =============================== MENU CONSOLE -->
+  <view name="system">
+    <image name="tsBackground" extra="true">
+      <path>./art/bg.png</path>
+      <tile>true</tile>
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <zIndex>0</zIndex>
+    </image>
+    <image name="tsAccent" extra="true">
+      <path>./art/accent.png</path>
+      <tile>true</tile>
+      <pos>0 0</pos>
+      <size>1 0.006</size>
+      <zIndex>1</zIndex>
+    </image>
+    <image name="tsLogo" extra="true">
+      <path>./art/ts-logo.svg</path>
+      <pos>0.04 0.05</pos>
+      <maxSize>0.05 0.08</maxSize>
+      <zIndex>5</zIndex>
+    </image>
+    <text name="tsTitle" extra="true">
+      <text>TS GameOS</text>
+      <pos>0.095 0.055</pos>
+      <size>0.3 0.07</size>
+      <color>F4F4F5</color>
+      <fontSize>0.04</fontSize>
+      <zIndex>5</zIndex>
+    </text>
+
+    <!-- sfondo della console (se installato) -->
+    <image name="sysart" extra="true">
+      <pos>0.5 0.4</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>1 0.8</maxSize>
+      <color>FFFFFF40</color>
+      <zIndex>2</zIndex>
+    </image>
+    <!-- video della console: pacchetto scaricato o animazione TS -->
+    <video name="sysvideo" extra="true">
+      <pos>0.5 0.4</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>0.46 0.46</maxSize>
+      <zIndex>3</zIndex>
+    </video>
+
+    <carousel name="systemcarousel">
+      <type>horizontal</type>
+      <pos>0 0.70</pos>
+      <size>1 0.2</size>
+      <color>141417FF</color>
+      <logoSize>0.17 0.12</logoSize>
+      <logoScale>1.3</logoScale>
+      <maxLogoCount>5</maxLogoCount>
+      <zIndex>10</zIndex>
+    </carousel>
+
+    <text name="systemInfo">
+      <pos>0 0.90</pos>
+      <size>1 0.05</size>
+      <color>A1A1AA</color>
+      <backgroundColor>0A0A0BFF</backgroundColor>
+      <fontSize>0.028</fontSize>
+      <alignment>center</alignment>
+    </text>
+  </view>
+
+  <!-- =============================== ELENCO GIOCHI (foto e video dallo scraper) -->
+  <view name="basic, detailed, video, grid">
+    <image name="background" extra="true">
+      <path>./art/bg.png</path>
+      <tile>true</tile>
+      <pos>0 0</pos>
+      <size>1 1</size>
+      <zIndex>0</zIndex>
+    </image>
+    <image name="tsAccent" extra="true">
+      <path>./art/accent.png</path>
+      <tile>true</tile>
+      <pos>0 0</pos>
+      <size>1 0.006</size>
+      <zIndex>1</zIndex>
+    </image>
+    <image name="logo">
+      <pos>0.04 0.04</pos>
+      <maxSize>0.22 0.09</maxSize>
+    </image>
+  </view>
+
+  <view name="basic, detailed, video">
+    <textlist name="gamelist">
+      <pos>0.04 0.17</pos>
+      <size>0.40 0.74</size>
+      <selectorColor>FFC72CFF</selectorColor>
+      <selectedColor>0A0A0BFF</selectedColor>
+      <primaryColor>F4F4F5FF</primaryColor>
+      <secondaryColor>7AA9FFFF</secondaryColor>
+      <fontSize>0.032</fontSize>
+      <alignment>left</alignment>
+      <horizontalMargin>0.012</horizontalMargin>
+    </textlist>
+  </view>
+
+  <view name="detailed, video">
+    <!-- foto del gioco (copertina o schermata) -->
+    <image name="md_image">
+      <pos>0.73 0.36</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>0.46 0.38</maxSize>
+    </image>
+    <!-- anteprima video del gioco -->
+    <video name="md_video">
+      <pos>0.73 0.36</pos>
+      <origin>0.5 0.5</origin>
+      <maxSize>0.46 0.38</maxSize>
+      <delay>1.2</delay>
+      <showSnapshotNoVideo>true</showSnapshotNoVideo>
+      <showSnapshotDelay>true</showSnapshotDelay>
+    </video>
+    <image name="md_marquee">
+      <pos>0.73 0.08</pos>
+      <origin>0.5 0</origin>
+      <maxSize>0.3 0.08</maxSize>
+    </image>
+    <text name="md_description">
+      <pos>0.50 0.60</pos>
+      <size>0.46 0.24</size>
+      <color>D4D4D8</color>
+      <fontSize>0.024</fontSize>
+      <lineSpacing>1.4</lineSpacing>
+    </text>
+    <text name="md_lbl_rating, md_lbl_releasedate, md_lbl_developer, md_lbl_publisher, md_lbl_genre, md_lbl_players, md_lbl_lastplayed, md_lbl_playcount">
+      <color>A1A1AA</color>
+      <fontSize>0.022</fontSize>
+    </text>
+    <text name="md_developer, md_publisher, md_genre, md_players, md_playcount">
+      <color>F4F4F5</color>
+      <fontSize>0.022</fontSize>
+    </text>
+    <datetime name="md_releasedate, md_lastplayed">
+      <color>F4F4F5</color>
+      <fontSize>0.022</fontSize>
+    </datetime>
+    <rating name="md_rating">
+      <color>FFC72CFF</color>
+    </rating>
+  </view>
+</theme>

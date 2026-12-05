@@ -1,0 +1,5 @@
+#!/bin/sh
+# TS GameOS - gestore BIOS
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m tsgame.bios "$@"

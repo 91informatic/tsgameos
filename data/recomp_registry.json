@@ -1,0 +1,13 @@
+{
+  "_info": "Port nativi ottenuti con ricompilazione statica (XenonRecomp, ReXGlue, ecc.). Ogni voce associa un Title ID / seriale all'eseguibile installato. I port richiedono i file originali del gioco forniti dall'utente: non distribuire mai i file del gioco.",
+  "_esempio": {
+    "system": "xbox360",
+    "id": "TITLEID8",
+    "name": "Nome del gioco",
+    "exec": "/userdata/ports/recomp/nome-port/nome-port",
+    "args": [],
+    "workdir": "/userdata/ports/recomp/nome-port",
+    "project_url": "https://github.com/..."
+  },
+  "games": []
+}

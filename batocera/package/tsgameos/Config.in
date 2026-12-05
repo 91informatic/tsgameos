@@ -1,0 +1,5 @@
+config BR2_PACKAGE_TSGAMEOS
+	bool "tsgameos"
+	help
+	  TS GameOS: profili per PC datati, patch lite e port ricompilati
+	  per PS3 (RPCS3) e Xbox 360 (Xenia). Developed by Tommaso Anello - TS Software.
